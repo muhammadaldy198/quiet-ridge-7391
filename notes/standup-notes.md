@@ -9,3 +9,4 @@ Hashtags, slogans, and explanations stay outside.
 One hundred sixty characters remain the outer fence.
 The test pins the bucket order shipped, working, blocked.
 The test pins the pivot count at exactly one mention.
+The last token check forbids any tail after the payoff.

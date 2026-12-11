@@ -54,6 +54,14 @@ class StandupGate(unittest.TestCase):
         self.assertEqual(text.count("127.0.0.1"), 1)
         self.assertTrue(text.endswith(PIVOT))
 
+    def test_pivot_is_last_informative_token(self):
+        # No tail after the payoff: the final whitespace-separated token
+        # is the pivot itself, so nothing explains or pads after it.
+        text = main.TEXT
+        last = text.rstrip().split()[-1]
+        self.assertEqual(last, "127.0.0.1.")
+        self.assertTrue(text.endswith(PIVOT))
+
     def test_clean_run_reproduces_text(self):
         main.main()
         on_disk = Path("/output/entry.txt").read_text(encoding="utf-8")
@@ -67,5 +75,6 @@ if __name__ == "__main__":
     StandupGate("test_bucket_order_is_shipped_working_blocked").run()
     StandupGate("test_no_padding_or_hashtag").run()
     StandupGate("test_pivot_not_repeated_in_setup").run()
+    StandupGate("test_pivot_is_last_informative_token").run()
     StandupGate("test_clean_run_reproduces_text").run()
     print("PASS")
