@@ -35,6 +35,13 @@ class StandupGate(unittest.TestCase):
         self.assertIn(BLOCKED_PHRASE, text)
         self.assertLessEqual(len(text), LIMIT)
 
+    def test_pivot_not_repeated_in_setup(self):
+        # The loopback address is the withheld payoff: it appears once,
+        # only at the end, so nothing in the setup primes it.
+        text = main.TEXT
+        self.assertEqual(text.count("127.0.0.1"), 1)
+        self.assertTrue(text.endswith(PIVOT))
+
     def test_clean_run_reproduces_text(self):
         main.main()
         on_disk = Path("/output/entry.txt").read_text(encoding="utf-8")
